@@ -1,0 +1,13 @@
+# dependencies & builds
+node_modules/
+dist/
+
+# OS / editor
+.DS_Store
+*.log
+.env
+.env.*
+
+# local reference files (not part of the site)
+Raise Up Digital website (.in) - Site pages.html
+index-static-backup.html
