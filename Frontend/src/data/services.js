@@ -1,5 +1,5 @@
 // Content for the six service pages. Text comes from the Raise Up Digital site pages file.
-export const img = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+export const img = (id) => `/images/${id}.jpg`;
 
 export const servicePages = [
   {
