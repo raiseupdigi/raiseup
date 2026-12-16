@@ -119,8 +119,8 @@ export default function Contact() {
               <p>Share your profile in confidence at <a href={`mailto:${contactPage.talentEmail}`}>{contactPage.talentEmail}</a>. We only reach out when a role truly fits.</p>
             </div>
             <div className="map rv">
-              <iframe title="Map showing the Raise Up Digital office in Madhapur, Hyderabad" loading="lazy"
-                src="https://www.google.com/maps?q=Hitech+City+Road,+Madhapur,+Hyderabad&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
+              <iframe title="Map showing the Raise Up Digital office in Gachibowli, Hyderabad" loading="lazy"
+                src="https://www.google.com/maps?q=Shanta+Sriram+Building,+PSR+Prime+Towers+Rd,+DLF+Cyber+City,+Gachibowli,+Hyderabad,+Telangana+500032&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </aside>
         </div>

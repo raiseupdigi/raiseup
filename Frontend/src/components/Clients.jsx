@@ -12,7 +12,7 @@ export default function Clients({ eyebrow = 'Our clients', title = 'Trusted by a
         <div className="mq-track">
           {loop.map(([file, name], i) => (
             <div className="logo-cell" key={i} aria-hidden={i >= clients.length || undefined}>
-              <img src={`/logos/${file}.svg`} alt={i >= clients.length ? '' : `${name} logo`} />
+              <img src={`/clients-images/${file}`} alt={i >= clients.length ? '' : `${name} logo`} decoding="async" />
             </div>
           ))}
         </div>

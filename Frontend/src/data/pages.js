@@ -87,9 +87,9 @@ export const awards = [
 
 export const contactPage = {
   serviceOptions: ['Media buying', 'Digital marketing', 'Business strategy', 'Demand generation', 'Brand consulting', 'Tech talent search', 'Careers', 'Something else'],
-  office: ['Plot 12, Hitech City Road, Madhapur', 'Hyderabad, Telangana 500081'],
+  office: ['5th Floor, Shanta Sriram Building, Sy No: 126, PSR Prime Towers Rd, beside DLF, DLF Cyber City', 'Indira Nagar, Gachibowli, Hyderabad, Telangana 500032'],
   hours: 'Monday to Saturday, 10 am to 7 pm IST',
-  talentEmail: 'talent@raiseupdigital.in',
+  talentEmail: 'hr@raiseupdigital.com',
   officeImg: '1497366811353-6870744d04b2',
   steps: [
     { title: 'We review your brief', text: 'A senior team member reads your message and checks the right fit.' },
