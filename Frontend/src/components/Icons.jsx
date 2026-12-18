@@ -31,6 +31,8 @@ const paths = {
   funnel: <path d="M3 4h18l-7 8v6l-4 2v-8z" />,
   star: <path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" />,
   person: <><circle cx="9" cy="8" r="4" /><path d="M2 21c0-4 3-6 7-6s7 2 7 6" /><path d="M17 11l2 2 4-4" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+  check: <path d="M5 12l5 5 9-10" />,
   radio: <><circle cx="12" cy="12" r="3" /><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14" /></>,
   billboard: <><rect x="3" y="4" width="18" height="11" rx="1" /><path d="M12 15v6M8 21h8" /></>,
   print: <><path d="M4 5h16v14H4z" /><path d="M8 9h8M8 13h5" /></>,

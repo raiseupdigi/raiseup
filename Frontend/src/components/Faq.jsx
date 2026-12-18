@@ -14,14 +14,13 @@ export default function Faq({ title, faqs, eyebrow = 'FAQ' }) {
             <SplitText text={title} />
           </div>
           <div className="faq-card rv rv-d2">
-            <span className="chip"><span className="dot"></span>Replies in 24h</span>
-            <p>Still have a question?<br />Ask the team directly.</p>
-            <Link to="/contact" className="btn btn-dark">Talk to us <BtnArrow /></Link>
+            <p>Have a question we have not answered?</p>
+            <Link to="/contact" className="btn btn-dark">Speak to Our Team <BtnArrow /></Link>
           </div>
         </div>
         <div className="faq-list">
           {faqs.map((f, i) => (
-            <div key={f.q} className={`qa rv rv-d${i} ${open === i ? 'open' : ''}`}>
+            <div key={f.q} className={`qa rv rv-d${i % 5} ${open === i ? 'open' : ''}`}>
               <button aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
                 <h3>{f.q}</h3><span className="pm"></span>
               </button>

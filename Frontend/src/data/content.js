@@ -1,84 +1,65 @@
+// Shared site content: company details, navigation, home page copy.
+// Wording follows the "Website Repositioning & Change Plan" document.
+// Keep every public claim verifiable; see that document, sections 7-9.
+
+export const company = {
+  legalName: 'Raiseup Digital Solutions Private Limited',
+  shortName: 'Raiseup',
+  tagline: 'Your Strategic Business & Operations Partner in India',
+  motto: ['Observe', 'Understand', 'Execute', 'Improve', 'Repeat'],
+  site: 'https://www.raiseupdigital.com',
+};
+
+// CONFIRM BEFORE LAUNCH: official email, phone and approved address (change plan, section 7 and 13).
+export const contact = {
+  address: 'Madhapur, Hyderabad, Telangana, India',
+  addressLines: ['Plot 12, Hitech City Road, Madhapur', 'Hyderabad, Telangana 500081, India'],
+  email: 'hello@raiseupdigital.com',
+  talentEmail: 'talent@raiseupdigital.com',
+  phone: '+91 98765 43210',
+  phoneHref: 'tel:+919876543210',
+  hours: 'Monday to Saturday, 10 am to 7 pm IST',
+};
+
 export const navLinks = [
-  { label: 'Media Buying', href: '/services/media-buying' },
-  { label: 'Strategy', href: '/services/business-strategy' },
-  { label: 'Digital', href: '/services/digital-marketing' },
-  { label: 'Demand Gen', href: '/services/demand-generation' },
-  { label: 'Brand', href: '/services/brand-consulting' },
-  { label: 'Tech Talent', href: '/services/tech-talent-search' },
-  { label: 'Work', href: '/work' },
-  // { label: 'About', href: '/about' },
+  { label: 'About Raiseup', href: '/about' },
+  { label: 'Our Services', href: '/services', dropdown: true },
+  { label: 'India Operations', href: '/india-operations' },
+  { label: 'Leadership', href: '/leadership' },
+  { label: 'Our Experience', href: '/experience' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Contact', href: '/contact' },
 ];
 
-export const stats = [
-  { end: 150, suffix: '+', label: 'Brands partnered' },
-  { end: 120, prefix: '₹', suffix: ' Cr+', label: 'Media planned and bought' },
-  { end: 60, suffix: '+', label: 'Specialists across disciplines' },
-  { end: 12, label: 'Cities and markets served' },
-];
-
-export const clients = [
-  ['Aurobindo-Logo.png', 'Aurobindo'],
-  ['Bhashyam_Blooms.png', 'Bhashyam Blooms'],
-  ['Global_films.png', 'Global Films'],
-  ['Guilty_ple.png', 'Guilty Pleasures'],
-  ['HALEfoundation.png', 'HALE Foundation'],
-  ['Pure-Earth-logo.png', 'Pure Earth'],
-  ['THomes.png', 'T Homes'],
-  ['acrewatch-logo.png', 'Acrewatch'],
-  ['askdhyuti.png', 'Ask Dhyuti'],
-  ['bingimallaprojects.png', 'Bingimalla Projects'],
-  ['brightlands.png', 'Brightlands'],
-  ['cafebelicious-logo.png', 'Cafe Belicious'],
-  ['chaitanyafoodcourt.png', 'Chaitanya Food Court'],
-  ['evvagreen.png', 'Evva Green'],
-  ['fantaplay-logo.png', 'Fantaplay'],
-  ['fixmylap-logo.png', 'Fix My Lap'],
-  ['futurepropertyperalcity-logo.png', 'Future Property Pearl City'],
-  ['ggstilities.png', 'GGS Utilities'],
-  ['hi5coupons-logo.png', 'Hi5 Coupons'],
-  ['hindustanrecylinghub.png', 'Hindustan Recycling Hub'],
-  ['kalingapatnamretruant.png', 'Kalingapatnam Restaurant'],
-  ['krysatal.png', 'Krystal'],
-  ['kwilacorporationltd.png', 'Kwila Corporation Ltd'],
-  ['livingheart-logo.png', 'Living Heart'],
-  ['momiswowkitechen.png', 'Momis Wow Kitchen'],
-  ['mssrealtors.png', 'MSS Realtors'],
-  ['nrk-logo.png', 'NRK'],
-  ['pearlcity-logo.png', 'Pearl City'],
-  ['pizzario-logo.png', 'Pizzario'],
-  ['prasanna-logo.png', 'Prasanna'],
-  ['rasa-logo.png', 'Rasa'],
-  ['samfit-logo.png', 'Samfit'],
-  ['sapthagiri-logo.png', 'Sapthagiri'],
-  ['skiltarget-logo.png', 'Skiltarget'],
-  ['sreenidhiglobalschool-logo.png', 'Sreenidhi Global School'],
-  ['srisairamhighschool-logo.png', 'Sri Sai Ram High School'],
-  ['tak-logo.png', 'TAK'],
-  ['trivana-logo.png', 'Trivana'],
-  ['vishnavi-logo.png', 'Vishnavi'],
-  ['visioneye-logo.png', 'Vision Eye'],
-  ['zitatech-logo.png', 'Zitatech'],
-];
-
+// The seven service pillars (same names and order as the agreement).
 export const services = [
-  { n: '01', title: 'Media Buying', img: '1461151304267-38535e780c79', href: '/services/media-buying', tone: 't-lilac', icon: 'tv', text: 'TV, print, radio, outdoor, cinema and digital, planned around your audience and bought at the right rate.', link: 'Explore media buying' },
-  { n: '02', title: 'Business Strategy', img: '1542626991-cbc4e32524cc', href: '/services/business-strategy', tone: 't-ink', icon: 'clock', text: 'Market entry, growth plans and go-to-market roadmaps built on data, not guesswork.', link: 'Explore business strategy' },
-  { n: '03', title: 'Digital Marketing', img: '1611162617213-7d7a39e9b1d7', href: '/services/digital-marketing', tone: 't-splash', icon: 'trend', text: 'SEO, GEO, paid search, social and performance campaigns that turn attention into revenue.', link: 'Explore digital marketing' },
-  { n: '04', title: 'Demand Generation', img: '1552664730-d307ca884978', href: '/services/demand-generation', tone: 't-charlotte', icon: 'funnel', text: 'Full-funnel B2B programmes that fill your pipeline with qualified, sales-ready leads.', link: 'Explore demand generation' },
-  { n: '05', title: 'Brand Consulting', img: '1586717791821-3f44a563fa4c', href: '/services/brand-consulting', tone: 't-pink', icon: 'star', text: 'Positioning, identity and messaging that make your brand the obvious choice in its category.', link: 'Explore brand consulting' },
-  { n: '06', title: 'Tech Talent Search', img: '1555066931-4365d14bab8c', href: '/services/tech-talent-search', tone: 't-yellow', icon: 'person', text: 'Discreet hiring of senior technologists and tech leaders for companies across India.', link: 'Explore tech talent search' },
+  { n: '01', title: 'Media Planning & Buying', short: 'Media', href: '/services/media-buying', tone: 't-lilac', icon: 'tv', img: '1461151304267-38535e780c79',
+    text: 'Media strategy, channel planning and buying across digital and traditional media, with budgets paced and reported transparently.' },
+  { n: '02', title: 'Digital Marketing Services', short: 'Digital', href: '/services/digital-marketing', tone: 't-ink', icon: 'trend', img: '1611162617213-7d7a39e9b1d7',
+    text: 'SEO, content, paid search, paid social and social media, with analytics and conversion recommendations.' },
+  { n: '03', title: 'Business Strategy & Consulting', short: 'Strategy', href: '/services/business-strategy', tone: 't-splash', icon: 'clock', img: '1542626991-cbc4e32524cc',
+    text: 'Growth strategy, market research, go-to-market planning and operational improvement recommendations.' },
+  { n: '04', title: 'B2B Demand Generation', short: 'Demand', href: '/services/demand-generation', tone: 't-charlotte', icon: 'funnel', img: '1557200134-90327ee9fafa',
+    text: 'Target-account definition, multi-channel B2B campaigns, lead qualification and funnel reporting.' },
+  { n: '05', title: 'Brand Consulting', short: 'Brand', href: '/services/brand-consulting', tone: 't-pink', icon: 'star', img: '1586717791821-3f44a563fa4c',
+    text: 'Positioning, messaging, identity and communication strategy, plus thought leadership and executive visibility.' },
+  { n: '06', title: 'Executive & Technology Recruitment', short: 'Talent', href: '/services/tech-talent-search', tone: 't-yellow', icon: 'person', img: '1555066931-4365d14bab8c',
+    text: 'Executive search and senior technology recruitment in India, from talent mapping to joining follow-up.' },
+  { n: '07', title: 'India Market Entry & Business Support', short: 'India Operations', href: '/india-operations', tone: 't-red', icon: 'globe', img: '1566552881560-0be862a7c445',
+    text: 'Market-entry research, coordination of local advisers and vendors, and ongoing business support in India.' },
 ];
 
+// Home: "How We Work" (change plan, section 5).
 export const steps = [
-  { title: 'Listen and diagnose', text: 'We study your market, audience, numbers and competitors before we suggest a single rupee of spend.' },
-  { title: 'Plan with data', text: 'Channel mix, budgets and targets are set against clear business goals, not vanity metrics.' },
-  { title: 'Activate across channels', text: 'Offline and online work as one plan, with one team accountable for delivery.' },
-  { title: 'Measure and scale', text: 'Transparent reporting shows what works. We move budget to the winners and scale them.' },
+  { title: 'Discovery', text: 'We understand your objectives, context and constraints before recommending an approach.' },
+  { title: 'Scope and SOW', text: 'Scope, deliverables, timelines and responsibilities are agreed in a statement of work.' },
+  { title: 'Delivery', text: 'Raiseup personnel and approved specialist associates deliver the agreed work, coordinated by one team.' },
+  { title: 'Reporting and review', text: 'Regular reporting and reviews keep progress visible, so we can improve and plan what comes next.' },
 ];
 
-export const industries = ['BFSI', 'Real estate', 'Healthcare', 'Education', 'SaaS and IT', 'Retail and D2C', 'Hospitality', 'Manufacturing'];
+export const sectors = ['BFSI', 'Real estate', 'Healthcare', 'Education', 'SaaS and IT', 'Retail and D2C', 'Hospitality', 'Manufacturing'];
 
-export const industryImgs = {
+export const sectorImgs = {
   BFSI: '1563013544-824ae1b704d3',
   'Real estate': '1486406146926-c627a92ad1ab',
   Healthcare: '1576091160550-2173dba999ef',
@@ -89,17 +70,23 @@ export const industryImgs = {
   Manufacturing: '1586528116311-ad8dd3c8310d',
 };
 
-export const faqs = [
-  { q: 'What does Raise Up Digital do?', a: 'We are an integrated media and growth agency in India. We plan and buy media, run digital marketing, build B2B demand, advise on strategy and brand, and recruit senior tech talent.' },
-  { q: 'Do you buy both traditional and digital media?', a: 'Yes. We plan TV, print, radio, outdoor, cinema and digital in one plan, so your budget follows the audience, not the channel.' },
-  { q: 'Which businesses do you work with?', a: 'Growth-stage companies and established brands, in B2B and B2C, in India and abroad.' },
-  { q: 'How does your tech recruitment service work?', a: 'We run confidential searches for senior technologists such as CTOs, engineering heads, architects and AI leads. You get a vetted shortlist, not a pile of CVs.' },
-  { q: 'How do we get started?', a: 'Share your goals on our contact page. We set up a discovery call, review where you stand and send a clear plan of action.' },
+// Leadership (change plan, section 6). CONFIRM titles and focus areas before launch.
+export const leaders = [
+  { name: 'Shanthi', role: 'Founder & Managing Director', tone: 'lilac',
+    focus: 'Corporate leadership, business strategy, client relationships, partnerships and overall direction.' },
+  { name: 'Anil', role: 'Head – India Operations & Business Setup', tone: 'splash',
+    focus: 'Operations coordination, India setup support, vendor coordination and delivery execution.' },
+  { name: 'Suhasini', role: 'Director – HR & Talent Solutions', tone: 'pink',
+    focus: 'HR operations, payroll, recruitment coordination and employee lifecycle support.' },
+  { name: 'Amitabh', role: 'Head – Growth & Digital Solutions', tone: 'yellow',
+    focus: 'Digital marketing, growth initiatives, lead generation, media and business development.' },
 ];
 
-export const contact = {
-  address: '5th Floor, Shanta Sriram Building, Sy No: 126, PSR Prime Towers Rd, beside DLF, DLF Cyber City, Indira Nagar, Gachibowli, Hyderabad, Telangana 500032',
-  email: 'info@raiseupdigital.com',
-  phone: '091778 02020',
-  phoneHref: 'tel:+919177802020',
-};
+export const faqs = [
+  { q: 'What does Raiseup do?', a: 'Raiseup Digital Solutions is a Hyderabad-headquartered business services company. We support organisations across media planning and buying, digital marketing, business strategy, B2B demand generation, brand consulting, executive and technology recruitment, and India market entry and business support.' },
+  { q: 'Who do you work with?', a: 'Indian and international organisations looking to strengthen their market presence, generate demand, access specialist talent or coordinate business activities in India.' },
+  { q: 'Who delivers the work?', a: 'Depending on the assignment, work is delivered by Raiseup personnel and approved specialist associates or service providers, coordinated by our team.' },
+  { q: 'Can you support organisations entering India?', a: 'Yes. We provide market-entry research and orientation, coordinate local advisers, vendors and service providers, and offer ongoing administrative support where agreed. Legal, tax and accounting advice is provided by qualified professionals we coordinate with.' },
+  { q: 'Do you guarantee results?', a: 'We do not guarantee specific reach, leads, sales, hiring or expansion outcomes. We agree objectives and measures with you at the start and report transparently on progress.' },
+  { q: 'How do we get started?', a: 'Share your requirements through our contact page. We arrange a discovery conversation, agree scope in a statement of work and then begin delivery.' },
+];

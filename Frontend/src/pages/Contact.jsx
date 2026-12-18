@@ -1,18 +1,19 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import SplitText from '../components/SplitText.jsx';
 import Process from '../components/Process.jsx';
 import { Aurora } from '../components/PageBits.jsx';
 import { BtnArrow } from '../components/Icons.jsx';
-import { contact } from '../data/content.js';
+import { contact, company } from '../data/content.js';
 import { contactPage } from '../data/pages.js';
-import useTitle from '../hooks/useTitle.js';
+import useMeta from '../hooks/useMeta.js';
 
 const empty = { name: '', company: '', email: '', phone: '', service: '', goals: '' };
 
 const InfoIcon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>;
 
 export default function Contact() {
-  useTitle('Contact');
+  useMeta('Contact', 'Contact Raiseup Digital Solutions in Hyderabad. Share your requirements for media, marketing, strategy, demand generation, brand, recruitment or India operations support.');
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
@@ -23,8 +24,8 @@ export default function Contact() {
     const e = {};
     if (!form.name.trim()) e.name = 'Please enter your name';
     if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = 'Please enter a valid work email';
-    if (!form.service) e.service = 'Please pick a service';
-    if (!form.goals.trim()) e.goals = 'Tell us a little about your goals';
+    if (!form.service) e.service = 'Please choose a service';
+    if (!form.goals.trim()) e.goals = 'Please tell us a little about your requirements';
     return e;
   };
 
@@ -34,8 +35,8 @@ export default function Contact() {
     setErrors(e);
     if (Object.keys(e).length) return;
     // No backend yet: hand the enquiry to the visitor's email app.
-    const body = `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\n\nGoals:\n${form.goals}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`New enquiry: ${form.service}`)}&body=${encodeURIComponent(body)}`;
+    const body = `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\n\nRequirements:\n${form.goals}`;
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Business enquiry: ${form.service}`)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 
@@ -52,9 +53,9 @@ export default function Contact() {
       <section className="chero">
         <Aurora />
         <div className="wrap">
-          <span className="eyebrow rv" style={{ justifyContent: 'center' }}><i></i>Contact us</span>
-          <SplitText as="h1" spark text="Let's talk about your growth." />
-          <p className="hero-sub rv rv-d2">Planning a campaign, a launch or a senior tech hire? Share a few details and the right person from our team will get in touch.</p>
+          <span className="eyebrow rv" style={{ justifyContent: 'center' }}><i></i>Contact</span>
+          <SplitText as="h1" spark text="Discuss your requirements with our team." />
+          <p className="hero-sub rv rv-d2">Planning a campaign, a new market, a senior hire or operations in India? Share a few details and the right person from our team will get in touch.</p>
         </div>
       </section>
 
@@ -64,20 +65,20 @@ export default function Contact() {
             {sent ? (
               <div className="sent">
                 <div className="ok">✓</div>
-                <h3>Thanks, {form.name.split(' ')[0]}!</h3>
+                <h3>Thank you, {form.name.split(' ')[0]}.</h3>
                 <p>Your email app should have opened with your message ready to send. If it did not, write to us at <a href={`mailto:${contact.email}`}><b>{contact.email}</b></a>.</p>
-                <button className="btn btn-dark" onClick={() => { setForm(empty); setSent(false); }}>Send another <BtnArrow /></button>
+                <button className="btn btn-dark" onClick={() => { setForm(empty); setSent(false); }}>Send another enquiry <BtnArrow /></button>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
-                <h2 className="serif">Tell us about your project</h2>
+                <h2 className="serif">Business enquiry</h2>
                 <div className="fgrid">
                   {Field({ k: 'name', label: 'Full name', req: true })}
-                  {Field({ k: 'company', label: 'Company' })}
+                  {Field({ k: 'company', label: 'Organisation' })}
                   {Field({ k: 'email', label: 'Work email', req: true, type: 'email' })}
                   {Field({ k: 'phone', label: 'Phone', type: 'tel' })}
                   {Field({
-                    k: 'service', label: 'What do you need help with?', req: true, full: true,
+                    k: 'service', label: 'Which service are you interested in?', req: true, full: true,
                     children: (
                       <select id="service" value={form.service} onChange={set('service')}>
                         <option value="">Select a service</option>
@@ -85,11 +86,11 @@ export default function Contact() {
                       </select>
                     ),
                   })}
-                  {Field({ k: 'goals', label: 'Your goals', req: true, full: true, children: <textarea id="goals" value={form.goals} onChange={set('goals')} /> })}
+                  {Field({ k: 'goals', label: 'Your requirements', req: true, full: true, children: <textarea id="goals" value={form.goals} onChange={set('goals')} /> })}
                 </div>
                 <div className="form-foot">
-                  <p>By sending this form you agree to our privacy policy. We never share your details.</p>
-                  <button type="submit" className="btn btn-dark">Send message <BtnArrow /></button>
+                  <p>We use your details only to respond to your enquiry. See our <Link to="/privacy-policy">privacy policy</Link>. Please do not include confidential information.</p>
+                  <button type="submit" className="btn btn-dark">Send Enquiry <BtnArrow /></button>
                 </div>
               </form>
             )}
@@ -99,11 +100,11 @@ export default function Contact() {
             <div className="info-grid">
               <div className="info rv">
                 <span className="i-ico"><InfoIcon d={<><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></>} /></span>
-                <h4>Office</h4><p>{contactPage.office[0]}<br />{contactPage.office[1]}</p>
+                <h4>Headquarters</h4><p>{contact.addressLines[0]}<br />{contact.addressLines[1]}</p>
               </div>
               <div className="info rv rv-d1">
                 <span className="i-ico"><InfoIcon d={<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>} /></span>
-                <h4>New business</h4><a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <h4>Business enquiries</h4><a href={`mailto:${contact.email}`}>{contact.email}</a>
               </div>
               <div className="info rv rv-d2">
                 <span className="i-ico"><InfoIcon d={<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />} /></span>
@@ -111,16 +112,16 @@ export default function Contact() {
               </div>
               <div className="info rv rv-d3">
                 <span className="i-ico"><InfoIcon d={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>} /></span>
-                <h4>Hours</h4><p>{contactPage.hours}</p>
+                <h4>Hours</h4><p>{contact.hours}</p>
               </div>
             </div>
             <div className="talent rv">
-              <h3>Senior technologist?</h3>
-              <p>Share your profile in confidence at <a href={`mailto:${contactPage.talentEmail}`}>{contactPage.talentEmail}</a>. We only reach out when a role truly fits.</p>
+              <h3>Senior technology professional?</h3>
+              <p>Share your profile in confidence at <a href={`mailto:${contact.talentEmail}`}>{contact.talentEmail}</a>. We reach out when a relevant role is available.</p>
             </div>
             <div className="map rv">
-              <iframe title="Map showing the Raise Up Digital office in Gachibowli, Hyderabad" loading="lazy"
-                src="https://www.google.com/maps?q=Shanta+Sriram+Building,+PSR+Prime+Towers+Rd,+DLF+Cyber+City,+Gachibowli,+Hyderabad,+Telangana+500032&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
+              <iframe title={`Map showing the ${company.legalName} headquarters in Madhapur, Hyderabad`} loading="lazy"
+                src="https://www.google.com/maps?q=Hitech+City+Road,+Madhapur,+Hyderabad&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </aside>
         </div>

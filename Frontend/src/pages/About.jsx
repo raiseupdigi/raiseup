@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
 import SplitText from '../components/SplitText.jsx';
-import Stats from '../components/Stats.jsx';
+import Industries from '../components/Industries.jsx';
 import Cta from '../components/Cta.jsx';
 import { Aurora, Photo } from '../components/PageBits.jsx';
-import { BtnArrow } from '../components/Icons.jsx';
+import { BtnArrow, Icon } from '../components/Icons.jsx';
 import { about } from '../data/pages.js';
-import useTitle from '../hooks/useTitle.js';
+import { company, contact } from '../data/content.js';
+import useMeta from '../hooks/useMeta.js';
 
 export default function About() {
-  useTitle('About');
+  useMeta('About Raiseup', 'Raiseup Digital Solutions Private Limited is a Hyderabad-headquartered business services company: our background, approach, operating model, sectors and corporate information.');
   const h = about.hero;
   return (
     <div className="tone-lilac">
@@ -16,33 +17,28 @@ export default function About() {
         <Aurora />
         <div className="wrap phero-grid">
           <div>
-            <nav className="crumbs rv" aria-label="Breadcrumb">
-              <Link to="/">Home</Link> / <b>About</b>
-            </nav>
+            <nav className="crumbs rv" aria-label="Breadcrumb"><Link to="/">Home</Link> / <b>About Raiseup</b></nav>
             <span className="eyebrow rv rv-d1"><i></i>{h.eyebrow}</span>
             <SplitText as="h1" spark text={h.title} />
             <p className="phero-sub rv rv-d2">{h.sub}</p>
             <div className="hero-cta rv rv-d3">
-              <Link to="/contact" className="btn btn-dark">Start the conversation <BtnArrow /></Link>
-              <Link to="/work" className="btn btn-ghost">See our work <BtnArrow /></Link>
+              <Link to="/contact" className="btn btn-dark">Speak to Our Team <BtnArrow /></Link>
+              <Link to="/leadership" className="btn btn-ghost">Our Leadership <BtnArrow /></Link>
             </div>
           </div>
-
           <div className="ph-visual rv rv-d2">
             <div className="ph-main">
               <div className="layer b1"></div>
               <div className="layer b2"></div>
-              <div className="ph-frame"><Photo id={h.imgs[1]} w={1100} alt="The Raise Up Digital team at work" eager /></div>
+              <div className="ph-frame"><Photo id={h.img} w={1100} eager /></div>
             </div>
             <div className="glance">
-              <h4>Four values we work by</h4>
-              <ul>{about.values.map((v) => <li key={v.title}><i>✓</i>{v.title}</li>)}</ul>
+              <h4>Our approach</h4>
+              <ul>{company.motto.map((m) => <li key={m}><i>✓</i>{m}</li>)}</ul>
             </div>
           </div>
         </div>
       </section>
-
-      <Stats items={about.stats} />
 
       <section className="mv">
         <div className="wrap mv-grid">
@@ -50,10 +46,31 @@ export default function About() {
             <span className="eyebrow"><i></i>Our mission</span>
             <p>{about.mission}</p>
           </div>
-          <div className="mv-img zoom rv rv-d1"><Photo id={about.missionImg} w={800} alt="Team planning a campaign" /></div>
+          <div className="mv-card w rv rv-d1">
+            <span className="eyebrow"><i></i>Who we are</span>
+            {about.intro.map((p) => <span key={p} className="mv-txt">{p}</span>)}
+          </div>
           <div className="mv-card v rv rv-d2">
             <span className="eyebrow"><i></i>Our vision</span>
             <p>{about.vision}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="approach">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="eyebrow rv"><i></i>Our approach</span>
+            <SplitText spark text="Observe. Understand. Execute. Improve. Repeat." />
+          </div>
+          <div className="ap-grid">
+            {about.approach.map((a, i) => (
+              <div key={a.word} className={`ap rv rv-d${i}`}>
+                <span className="ap-n">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{a.word}</h3>
+                <p>{a.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -62,7 +79,7 @@ export default function About() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow rv"><i></i>What we stand for</span>
-            <SplitText spark text="Four values we work by" />
+            <SplitText spark text="Four principles we work by" />
           </div>
           <div className="val-grid">
             {about.values.map((v, i) => (
@@ -76,47 +93,43 @@ export default function About() {
         </div>
       </section>
 
-      <section className="leaders">
+      <section className="dmodel">
         <div className="wrap">
           <div className="sec-head">
-            <span className="eyebrow rv"><i></i>Leadership</span>
-            <SplitText spark text="The people behind the work" />
-            <p className="rv rv-d2">Decades of experience across media, digital, strategy and technology.</p>
+            <span className="eyebrow rv"><i></i>Operating model</span>
+            <SplitText spark text="How engagements are run" />
           </div>
-          <div className="lead-grid">
-            {about.leaders.map((l, i) => (
-              <article key={l.name} className={`lead rv rv-d${i}`}>
-                <div className="lead-ph zoom">
-                  <span className="chip"><span className="dot"></span>Raise Up</span>
-                  <Photo id={l.img} w={600} alt={`Portrait of ${l.name}`} />
-                  <h3>{l.name}</h3>
-                </div>
-                <div className="lead-body">
-                  <b>{l.role}</b>
-                  <p>{l.text}</p>
-                </div>
-              </article>
+          <div className="dm-grid four">
+            {about.model.map((m, i) => (
+              <div key={m.title} className={`dm rv rv-d${i}`}>
+                <span className="dm-ico"><Icon name="check" /></span>
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="careers" id="careers">
+      <Industries eyebrow="Sectors" title="Sectors we support" sub="" link={false} />
+
+      <section className="corp">
         <div className="wrap">
-          <div className="car-box rv">
-            <div className="car-text">
-              <span className="eyebrow"><i></i>Careers</span>
-              <h2 className="serif">Do the best work of your career</h2>
-              <p>We are always looking for planners, buyers, strategists, marketers and recruiters who care about results.</p>
-              <div className="car-roles"><span>Planners</span><span>Buyers</span><span>Strategists</span><span>Marketers</span><span>Recruiters</span></div>
-              <Link to="/contact" className="btn">See open roles <BtnArrow /></Link>
+          <div className="corp-box rv">
+            <div>
+              <span className="eyebrow"><i></i>Corporate information</span>
+              <h2 className="serif">{company.legalName}</h2>
             </div>
-            <div className="car-img zoom"><Photo id={about.careersImg} w={1000} alt="Colleagues working together" /></div>
+            <dl>
+              <div><dt>Headquarters</dt><dd>{contact.address}</dd></div>
+              <div><dt>Contact</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+              <div><dt>Leadership</dt><dd><Link to="/leadership">Meet our leadership team →</Link></dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <Cta title="Let's build something big together" sub="Tell us about your brand and goals." />
+      <Cta title="Let's discuss what you are planning" sub="Tell us about your organisation and objectives." label="Speak to Our Team" />
     </div>
   );
 }
