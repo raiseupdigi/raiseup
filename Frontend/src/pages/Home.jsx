@@ -1,10 +1,11 @@
 import Hero from '../components/Hero.jsx';
+import Clients from '../components/Clients.jsx';
 import Services from '../components/Services.jsx';
 import Process from '../components/Process.jsx';
 import Industries from '../components/Industries.jsx';
 import Faq from '../components/Faq.jsx';
 import Cta from '../components/Cta.jsx';
-import { WhoWeAre, IndiaTeaser, LeadershipTeaser } from '../components/HomeSections.jsx';
+import { WhoWeAre, IndiaTeaser } from '../components/HomeSections.jsx';
 import useMeta from '../hooks/useMeta.js';
 import { steps, faqs } from '../data/content.js';
 
@@ -13,10 +14,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Clients eyebrow="Our clients" title="Organisations we have worked with" />
       <WhoWeAre />
       <Services />
       <IndiaTeaser />
-      <LeadershipTeaser />
       <Industries />
       <Process eyebrow="How we work" title="From discovery to reporting, with clear scope" steps={steps} />
       <Faq title="Questions organisations ask us" faqs={faqs} />

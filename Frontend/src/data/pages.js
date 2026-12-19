@@ -5,7 +5,7 @@ export const about = {
     eyebrow: 'About Raiseup',
     title: 'One integrated business services partner in India.',
     sub: 'Raiseup Digital Solutions Private Limited is a Hyderabad-headquartered business services company supporting organisations across media, marketing, strategy, demand generation, talent and India operations.',
-    img: '1618005182384-a83a8bd57fbe',
+    img: '/raiseup-images/about us page hero.webp',
   },
   intro: [
     'We bring complementary capabilities together under one partner, so organisations can strengthen their market presence, generate demand, access specialist talent and coordinate business activities in India.',
@@ -33,8 +33,6 @@ export const about = {
     { title: 'Reported openly', text: 'Progress and results are reported regularly against the measures agreed at the start.' },
   ],
 };
-
-export const leadershipNote = 'Specialist expertise in areas such as media buying, performance marketing, B2B demand generation, business strategy and technology recruitment is provided by Raiseup personnel and approved specialist associates, depending on the assignment.';
 
 export const experience = {
   principles: [

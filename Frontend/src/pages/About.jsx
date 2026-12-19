@@ -23,7 +23,7 @@ export default function About() {
             <p className="phero-sub rv rv-d2">{h.sub}</p>
             <div className="hero-cta rv rv-d3">
               <Link to="/contact" className="btn btn-dark">Speak to Our Team <BtnArrow /></Link>
-              <Link to="/leadership" className="btn btn-ghost">Our Leadership <BtnArrow /></Link>
+              <Link to="/services" className="btn btn-ghost">Our Services <BtnArrow /></Link>
             </div>
           </div>
           <div className="ph-visual rv rv-d2">
@@ -123,7 +123,7 @@ export default function About() {
             <dl>
               <div><dt>Headquarters</dt><dd>{contact.address}</dd></div>
               <div><dt>Contact</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-              <div><dt>Leadership</dt><dd><Link to="/leadership">Meet our leadership team →</Link></dd></div>
+              <div><dt>Services</dt><dd><Link to="/services">Seven service pillars →</Link></dd></div>
             </dl>
           </div>
         </div>

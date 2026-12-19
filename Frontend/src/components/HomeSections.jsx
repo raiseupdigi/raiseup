@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import SplitText from './SplitText.jsx';
 import { BtnArrow, Icon } from './Icons.jsx';
-import { LeaderCard, Photo } from './PageBits.jsx';
-import { company, leaders } from '../data/content.js';
+import { Photo } from './PageBits.jsx';
+import { company } from '../data/content.js';
 import { getService } from '../data/services.js';
 
 export function WhoWeAre() {
@@ -47,24 +47,6 @@ export function IndiaTeaser() {
             <Link to="/india-operations" className="btn btn-light rv rv-d4">Explore India Operations <BtnArrow /></Link>
           </div>
           <div className="india-img zoom rv rv-d2"><Photo id={s.heroImg} w={900} alt="India Gate, New Delhi" /></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function LeadershipTeaser() {
-  return (
-    <section className="leaders">
-      <div className="wrap">
-        <div className="sec-head">
-          <span className="eyebrow rv"><i></i>Leadership</span>
-          <SplitText spark text="The people leading Raiseup" />
-          <p className="rv rv-d2">Four leaders responsible for strategy, operations, talent and growth.</p>
-        </div>
-        <div className="lgrid">{leaders.map((l, i) => <LeaderCard key={l.name} l={l} i={i} />)}</div>
-        <div style={{ textAlign: 'center', marginTop: 36 }}>
-          <Link to="/leadership" className="btn btn-ghost rv">Meet the Leadership <BtnArrow /></Link>
         </div>
       </div>
     </section>

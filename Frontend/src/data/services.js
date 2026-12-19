@@ -1,6 +1,7 @@
 // Content for the seven service pages. Names and capability bullets follow the
 // "Website Repositioning & Change Plan" (section 4). No results are guaranteed.
-export const img = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+// Images are hosted locally: your own images by path, stock photos from /images by id.
+export const img = (id) => (id.startsWith('/') ? encodeURI(id) : `/images/${id}.jpg`);
 
 export const servicePages = [
   {
@@ -12,16 +13,16 @@ export const servicePages = [
     eyebrow: 'Media planning & buying',
     title: 'Media planned around your audience and bought with care.',
     sub: 'We plan and buy digital and traditional media against clear objectives, with budgets allocated, paced and reported transparently.',
-    heroImg: '1461151304267-38535e780c79',
+    heroImg: '/raiseup-images/Media Planning & Buying hero section.webp',
     glance: ['Media strategy and audience research', 'Digital and offline media planning', 'Budget allocation, pacing and optimisation', 'Monitoring and transparent reporting'],
     included: {
       title: 'Every channel, one media plan',
       sub: 'We start with your audience and objectives, then plan and buy the channels most likely to reach them at the right cost.',
       items: [
-        { title: 'Media strategy & planning', text: 'Media strategy, channel planning, audience research and market analysis.', img: '1504868584819-f8e8b4b6d7e3' },
-        { title: 'Digital media buying', text: 'Digital media planning and buying across relevant advertising platforms.', img: '1611162617213-7d7a39e9b1d7' },
-        { title: 'Traditional & offline media', text: 'Traditional and offline media planning, placement and vendor coordination, where applicable.', img: '1593784991095-a205069470b6' },
-        { title: 'Budget, pacing & reporting', text: 'Campaign budget allocation, pacing, optimisation, monitoring and reporting.', img: '1551288049-bebda4e38f71' },
+        { title: 'Media strategy & planning', text: 'Media strategy, channel planning, audience research and market analysis.', img: '/raiseup-images/Media strategy & planning.webp' },
+        { title: 'Digital media buying', text: 'Digital media planning and buying across relevant advertising platforms.', img: '/raiseup-images/Digital media buying.webp' },
+        { title: 'Traditional & offline media', text: 'Traditional and offline media planning, placement and vendor coordination, where applicable.', img: '/raiseup-images/Traditional & offline media.webp' },
+        { title: 'Budget, pacing & reporting', text: 'Campaign budget allocation, pacing, optimisation, monitoring and reporting.', img: '/raiseup-images/Budget, pacing & reporting.webp' },
       ],
     },
     metrics: {
@@ -47,6 +48,49 @@ export const servicePages = [
     final: { title: 'Plan your next media investment with clarity', sub: 'Share your objectives and budget range. We will come back with a recommended approach.' },
   },
   {
+    slug: 'business-strategy',
+    name: 'Business Strategy & Consulting',
+    tone: 'charlotte',
+    ghost: 'STRATEGY',
+    meta: 'Business and growth strategy, market research, competitor analysis, go-to-market and market-entry planning, process review and strategy workshops.',
+    eyebrow: 'Business strategy & consulting',
+    title: 'Strategy that turns ambition into a practical plan.',
+    sub: 'We help leadership teams assess opportunities, plan go-to-market and market entry, and improve how the business operates.',
+    heroImg: '/raiseup-images/Business Strategy & Consulting hero section (1).webp',
+    glance: ['Business and growth strategy', 'Market and competitor research', 'Go-to-market and market-entry planning', 'Process review and strategy workshops'],
+    included: {
+      title: 'Clarity before you commit',
+      sub: 'Good strategy helps you focus time and budget on the opportunities most likely to pay off.',
+      items: [
+        { title: 'Growth strategy', text: 'Business and growth strategy support.' },
+        { title: 'Market research', text: 'Market research, competitor analysis and opportunity assessment.' },
+        { title: 'Go-to-market', text: 'Go-to-market planning and market-entry support.' },
+        { title: 'Operational improvement', text: 'Business process review and operational improvement recommendations.' },
+        { title: 'Strategy workshops', text: 'Strategic planning workshops and management insights.' },
+      ],
+    },
+    metrics: {
+      eyebrow: 'What you get',
+      title: 'Outputs your team can act on',
+      sub: 'Practical deliverables, built to be used rather than filed away.',
+      items: ['Market overview', 'Competitor review', 'Opportunity assessment', 'Go-to-market plan', 'Process recommendations', '90-day action plan', 'Workshop outputs', 'Management summary'],
+    },
+    stepsTitle: 'How a strategy engagement runs',
+    steps: [
+      { title: 'Discover', text: 'We speak with leaders and teams and review the information available.' },
+      { title: 'Analyse', text: 'We map the market, competitors and your strengths.' },
+      { title: 'Decide', text: 'We set out the options and agree priorities with your leadership.' },
+      { title: 'Plan', text: 'You get a clear plan with owners, timelines and measures.' },
+    ],
+    faqTitle: 'Business strategy questions',
+    faqs: [
+      { q: 'Who is business strategy support for?', a: 'Founders, leadership teams and managers planning growth, a launch, market entry or an operational reset.' },
+      { q: 'How long does a strategy engagement take?', a: 'It depends on scope, which we agree in a statement of work before we begin.' },
+      { q: 'Can you help put the plan into action?', a: "Yes. Raiseup's media, marketing, demand generation, recruitment and India support capabilities can help deliver the agreed priorities." },
+    ],
+    final: { title: 'Know your next move', sub: 'Speak to our team about your priorities and the decisions ahead.' },
+  },
+  {
     slug: 'digital-marketing',
     name: 'Digital Marketing Services',
     tone: 'splash',
@@ -55,7 +99,7 @@ export const servicePages = [
     eyebrow: 'Digital marketing services',
     title: 'Integrated digital marketing, from search to conversion.',
     sub: 'We plan and manage digital programmes across SEO, content, paid media and social, with analytics and reporting that show what is working.',
-    heroImg: '1551288049-bebda4e38f71',
+    heroImg: '/raiseup-images/Digital Marketing Services hero section.webp',
     glance: ['Integrated digital strategy and planning', 'SEO, content and website visibility', 'Paid search, paid social and performance', 'Analytics, reporting and optimisation'],
     included: {
       title: 'Search, social and performance, planned together',
@@ -92,49 +136,6 @@ export const servicePages = [
     final: { title: 'Strengthen your digital presence', sub: 'Tell us about your goals and current channels. We will suggest where to focus first.' },
   },
   {
-    slug: 'business-strategy',
-    name: 'Business Strategy & Consulting',
-    tone: 'charlotte',
-    ghost: 'STRATEGY',
-    meta: 'Business and growth strategy, market research, competitor analysis, go-to-market and market-entry planning, process review and strategy workshops.',
-    eyebrow: 'Business strategy & consulting',
-    title: 'Strategy that turns ambition into a practical plan.',
-    sub: 'We help leadership teams assess opportunities, plan go-to-market and market entry, and improve how the business operates.',
-    heroImg: '1542626991-cbc4e32524cc',
-    glance: ['Business and growth strategy', 'Market and competitor research', 'Go-to-market and market-entry planning', 'Process review and strategy workshops'],
-    included: {
-      title: 'Clarity before you commit',
-      sub: 'Good strategy helps you focus time and budget on the opportunities most likely to pay off.',
-      items: [
-        { title: 'Growth strategy', text: 'Business and growth strategy support.' },
-        { title: 'Market research', text: 'Market research, competitor analysis and opportunity assessment.' },
-        { title: 'Go-to-market', text: 'Go-to-market planning and market-entry support.' },
-        { title: 'Operational improvement', text: 'Business process review and operational improvement recommendations.' },
-        { title: 'Strategy workshops', text: 'Strategic planning workshops and management insights.' },
-      ],
-    },
-    metrics: {
-      eyebrow: 'What you get',
-      title: 'Outputs your team can act on',
-      sub: 'Practical deliverables, built to be used rather than filed away.',
-      items: ['Market overview', 'Competitor review', 'Opportunity assessment', 'Go-to-market plan', 'Process recommendations', '90-day action plan', 'Workshop outputs', 'Management summary'],
-    },
-    stepsTitle: 'How a strategy engagement runs',
-    steps: [
-      { title: 'Discover', text: 'We speak with leaders and teams and review the information available.' },
-      { title: 'Analyse', text: 'We map the market, competitors and your strengths.' },
-      { title: 'Decide', text: 'We set out the options and agree priorities with your leadership.' },
-      { title: 'Plan', text: 'You get a clear plan with owners, timelines and measures.' },
-    ],
-    faqTitle: 'Business strategy questions',
-    faqs: [
-      { q: 'Who is business strategy support for?', a: 'Founders, leadership teams and managers planning growth, a launch, market entry or an operational reset.' },
-      { q: 'How long does a strategy engagement take?', a: 'It depends on scope, which we agree in a statement of work before we begin.' },
-      { q: 'Can you help put the plan into action?', a: "Yes. Raiseup's media, marketing, demand generation, recruitment and India support capabilities can help deliver the agreed priorities." },
-    ],
-    final: { title: 'Know your next move', sub: 'Speak to our team about your priorities and the decisions ahead.' },
-  },
-  {
     slug: 'demand-generation',
     name: 'B2B Demand Generation',
     tone: 'orange',
@@ -143,7 +144,7 @@ export const servicePages = [
     eyebrow: 'B2B demand generation',
     title: 'B2B demand generation built around your ideal customers.',
     sub: 'We define who to target, run multi-channel campaigns and qualify enquiries, so your sales team can focus on the right conversations.',
-    heroImg: '1517245386807-bb43f82c33c4',
+    heroImg: '/raiseup-images/B2B Demand Generation hero section.webp',
     glance: ['ICP and target-account definition', 'Multi-channel B2B campaigns', 'Lawful lead research and segmentation', 'Qualification and funnel reporting'],
     included: {
       title: 'A full-funnel programme for B2B growth',
@@ -187,7 +188,7 @@ export const servicePages = [
     eyebrow: 'Brand consulting',
     title: 'Brands that are clear, consistent and credible.',
     sub: 'We help organisations sharpen their positioning, messaging and identity, and communicate consistently across every touchpoint.',
-    heroImg: '1561070791-2526d30994b5',
+    heroImg: '/raiseup-images/Brand strategy consultation hero section.webp',
     glance: ['Positioning and value proposition', 'Brand identity and communication strategy', 'Thought leadership and executive visibility', 'Brand consistency reviews'],
     included: {
       title: 'From positioning to everyday communication',
@@ -230,7 +231,7 @@ export const servicePages = [
     eyebrow: 'Executive & technology recruitment',
     title: 'Senior and specialist technology hiring in India.',
     sub: 'We support executive search and specialist technology recruitment, from talent mapping and sourcing to interviews, offers and joining.',
-    heroImg: '1555066931-4365d14bab8c',
+    heroImg: '/raiseup-images/Executive & Technology Recruitment hero section.webp',
     glance: ['Senior and specialist technology roles', 'Executive search and leadership hiring', 'Talent mapping, sourcing and screening', 'Pipeline management and progress reporting'],
     included: {
       title: 'Recruitment support, handled with care',
@@ -276,7 +277,7 @@ export const servicePages = [
     eyebrow: 'India market entry & business support',
     title: 'Coordinated support for doing business in India.',
     sub: 'We help organisations understand the Indian business environment, identify local partners and coordinate the practical steps of setting up and running operations.',
-    heroImg: '1587474260584-136574528ed5',
+    heroImg: '/raiseup-images/India Market Entry & Business Support hero section.webp',
     glance: ['Market-entry research and orientation', 'Local adviser, vendor and provider coordination', 'Location and infrastructure evaluation', 'Ongoing administrative support, where agreed'],
     included: {
       title: 'From first research to day-to-day coordination',

@@ -14,7 +14,7 @@ export function Privacy() {
       <section className="legal"><div className="wrap prose">
         <p>This policy explains how {company.legalName} ("Raiseup", "we", "us") handles personal information shared with us through this website.</p>
         <h2>Information we collect</h2>
-        <p>When you send an enquiry, we receive the details you choose to provide, such as your name, organisation, work email, phone number and message. Our enquiry form prepares an email in your own email application; we receive the information only when you send that email.</p>
+        <p>When you send an enquiry, we receive the details you choose to provide, such as your name, organisation, work email, phone number and message. The enquiry form sends these details to our team by email.</p>
         <h2>How we use it</h2>
         <p>We use your information to respond to your enquiry, discuss your requirements and, if we work together, to manage the engagement. We do not sell your personal information.</p>
         <h2>Sharing</h2>

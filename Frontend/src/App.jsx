@@ -8,7 +8,6 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import ServicesIndex from './pages/ServicesIndex.jsx';
 import ServicePage from './pages/ServicePage.jsx';
-import Leadership from './pages/Leadership.jsx';
 import Experience from './pages/Experience.jsx';
 import Insights from './pages/Insights.jsx';
 import Contact from './pages/Contact.jsx';
@@ -39,7 +38,7 @@ function Shell() {
           <Route path="/services/india-market-entry" element={<Navigate to="/india-operations" replace />} />
           <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="/india-operations" element={<ServicePage slug="india-market-entry" />} />
-          <Route path="/leadership" element={<Leadership />} />
+          <Route path="/leadership" element={<Navigate to="/about" replace />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/work" element={<Navigate to="/experience" replace />} />
           <Route path="/insights" element={<Insights />} />

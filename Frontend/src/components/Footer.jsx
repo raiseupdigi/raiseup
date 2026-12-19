@@ -21,7 +21,6 @@ export default function Footer() {
             <ul>
               <li><Link to="/about">About Raiseup</Link></li>
               <li><Link to="/india-operations">India Operations</Link></li>
-              <li><Link to="/leadership">Leadership</Link></li>
               <li><Link to="/experience">Our Experience</Link></li>
               <li><Link to="/insights">Insights</Link></li>
               <li><Link to="/contact">Contact</Link></li>

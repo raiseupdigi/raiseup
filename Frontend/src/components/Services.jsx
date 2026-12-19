@@ -42,6 +42,7 @@ export default function Services({ eyebrow = 'What we do', title = 'Seven capabi
         <div className="svc-grid four">
           {services.map((s, i) => <ServiceCard key={s.n} s={s} i={i} />)}
           <article className="svc svc-cta rv rv-d3">
+            <div className="svc-cta-img"><img src={img('/raiseup-images/41920.webp')} alt="" loading="lazy" decoding="async" /></div>
             <h3>Not sure where to start?</h3>
             <p>Tell us what you are trying to achieve and we will suggest the right combination of services.</p>
             <Link to="/contact" className="btn">Speak to Our Team <BtnArrow /></Link>

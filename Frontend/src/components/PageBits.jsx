@@ -23,13 +23,3 @@ export const PageHero = ({ eyebrow, title, sub, crumb }) => (
     </div>
   </section>
 );
-
-/** Leadership profile card: monogram until approved photographs are supplied. */
-export const LeaderCard = ({ l, i }) => (
-  <article className={`lcard tone-${l.tone} rv rv-d${i % 4}`}>
-    <div className="lc-mono" aria-hidden="true"><span>{l.name[0]}</span></div>
-    <h3>{l.name}</h3>
-    <b>{l.role}</b>
-    <p>{l.focus}</p>
-  </article>
-);

@@ -8,7 +8,7 @@ import { contact, company } from '../data/content.js';
 import { contactPage } from '../data/pages.js';
 import useMeta from '../hooks/useMeta.js';
 
-const empty = { name: '', company: '', email: '', phone: '', service: '', goals: '' };
+const empty = { name: '', company: '', email: '', phone: '', service: '', goals: '', website: '' };
 
 const InfoIcon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>;
 
@@ -17,6 +17,8 @@ export default function Contact() {
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); setErrors({ ...errors, [k]: undefined }); };
 
@@ -29,15 +31,27 @@ export default function Contact() {
     return e;
   };
 
-  const submit = (ev) => {
+  const submit = async (ev) => {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
-    if (Object.keys(e).length) return;
-    // No backend yet: hand the enquiry to the visitor's email app.
-    const body = `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\n\nRequirements:\n${form.goals}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Business enquiry: ${form.service}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSendError('');
+    if (Object.keys(e).length || sending) return;
+    setSending(true);
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.ok) throw new Error(data.error || 'send failed');
+      setSent(true);
+    } catch {
+      setSendError(`Sorry, we could not send your message. Please try again or email us at ${contact.email}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   const Field = ({ k, label, req, type = 'text', full, children }) => (
@@ -66,7 +80,7 @@ export default function Contact() {
               <div className="sent">
                 <div className="ok">✓</div>
                 <h3>Thank you, {form.name.split(' ')[0]}.</h3>
-                <p>Your email app should have opened with your message ready to send. If it did not, write to us at <a href={`mailto:${contact.email}`}><b>{contact.email}</b></a>.</p>
+                <p>Your enquiry has reached our team. We will get back to you at <b>{form.email}</b> shortly.</p>
                 <button className="btn btn-dark" onClick={() => { setForm(empty); setSent(false); }}>Send another enquiry <BtnArrow /></button>
               </div>
             ) : (
@@ -87,10 +101,12 @@ export default function Contact() {
                     ),
                   })}
                   {Field({ k: 'goals', label: 'Your requirements', req: true, full: true, children: <textarea id="goals" value={form.goals} onChange={set('goals')} /> })}
+                  <div className="hp" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} /></div>
                 </div>
+                {sendError && <p className="form-error" role="alert">{sendError}</p>}
                 <div className="form-foot">
                   <p>We use your details only to respond to your enquiry. See our <Link to="/privacy-policy">privacy policy</Link>. Please do not include confidential information.</p>
-                  <button type="submit" className="btn btn-dark">Send Enquiry <BtnArrow /></button>
+                  <button type="submit" className="btn btn-dark" disabled={sending}>{sending ? 'Sending…' : <>Send Enquiry <BtnArrow /></>}</button>
                 </div>
               </form>
             )}
@@ -120,8 +136,8 @@ export default function Contact() {
               <p>Share your profile in confidence at <a href={`mailto:${contact.talentEmail}`}>{contact.talentEmail}</a>. We reach out when a relevant role is available.</p>
             </div>
             <div className="map rv">
-              <iframe title={`Map showing the ${company.legalName} headquarters in Madhapur, Hyderabad`} loading="lazy"
-                src="https://www.google.com/maps?q=Hitech+City+Road,+Madhapur,+Hyderabad&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
+              <iframe title={`Map showing the ${company.legalName} headquarters in Gachibowli, Hyderabad`} loading="lazy"
+                src="https://www.google.com/maps?q=PSR+Prime+Towers,+DLF+Cyber+City,+Gachibowli,+Hyderabad+500032&output=embed" referrerPolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </aside>
         </div>

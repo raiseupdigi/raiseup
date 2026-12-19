@@ -10,14 +10,13 @@ export const company = {
   site: 'https://www.raiseupdigital.com',
 };
 
-// CONFIRM BEFORE LAUNCH: official email, phone and approved address (change plan, section 7 and 13).
 export const contact = {
-  address: 'Madhapur, Hyderabad, Telangana, India',
-  addressLines: ['Plot 12, Hitech City Road, Madhapur', 'Hyderabad, Telangana 500081, India'],
-  email: 'hello@raiseupdigital.com',
-  talentEmail: 'talent@raiseupdigital.com',
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
+  address: 'Gachibowli, Hyderabad, Telangana, India',
+  addressLines: ['5th Floor, Shanta Sriram Building, Sy No: 126, PSR Prime Towers Rd, beside DLF, DLF Cyber City', 'Indira Nagar, Gachibowli, Hyderabad, Telangana 500032'],
+  email: 'info@raiseupdigital.com',
+  talentEmail: 'hr@raiseupdigital.com',
+  phone: '091778 02020',
+  phoneHref: 'tel:+919177802020',
   hours: 'Monday to Saturday, 10 am to 7 pm IST',
 };
 
@@ -25,27 +24,71 @@ export const navLinks = [
   { label: 'About Raiseup', href: '/about' },
   { label: 'Our Services', href: '/services', dropdown: true },
   { label: 'India Operations', href: '/india-operations' },
-  { label: 'Leadership', href: '/leadership' },
   { label: 'Our Experience', href: '/experience' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' },
 ];
 
+// Client logos (files in public/clients-images).
+export const clients = [
+  ['Aurobindo-Logo.png', 'Aurobindo'],
+  ['Bhashyam_Blooms.png', 'Bhashyam Blooms'],
+  ['Global_films.png', 'Global Films'],
+  ['Guilty_ple.png', 'Guilty Pleasures'],
+  ['HALEfoundation.png', 'HALE Foundation'],
+  ['Pure-Earth-logo.png', 'Pure Earth'],
+  ['THomes.png', 'T Homes'],
+  ['acrewatch-logo.png', 'Acrewatch'],
+  ['askdhyuti.png', 'Ask Dhyuti'],
+  ['bingimallaprojects.png', 'Bingimalla Projects'],
+  ['brightlands.png', 'Brightlands'],
+  ['cafebelicious-logo.png', 'Cafe Belicious'],
+  ['chaitanyafoodcourt.png', 'Chaitanya Food Court'],
+  ['evvagreen.png', 'Evva Green'],
+  ['fantaplay-logo.png', 'Fantaplay'],
+  ['fixmylap-logo.png', 'Fix My Lap'],
+  ['futurepropertyperalcity-logo.png', 'Future Property Pearl City'],
+  ['ggstilities.png', 'GGS Utilities'],
+  ['hi5coupons-logo.png', 'Hi5 Coupons'],
+  ['hindustanrecylinghub.png', 'Hindustan Recycling Hub'],
+  ['kalingapatnamretruant.png', 'Kalingapatnam Restaurant'],
+  ['krysatal.png', 'Krystal'],
+  ['kwilacorporationltd.png', 'Kwila Corporation Ltd'],
+  ['livingheart-logo.png', 'Living Heart'],
+  ['momiswowkitechen.png', 'Momis Wow Kitchen'],
+  ['mssrealtors.png', 'MSS Realtors'],
+  ['nrk-logo.png', 'NRK'],
+  ['pearlcity-logo.png', 'Pearl City'],
+  ['pizzario-logo.png', 'Pizzario'],
+  ['prasanna-logo.png', 'Prasanna'],
+  ['rasa-logo.png', 'Rasa'],
+  ['samfit-logo.png', 'Samfit'],
+  ['sapthagiri-logo.png', 'Sapthagiri'],
+  ['skiltarget-logo.png', 'Skiltarget'],
+  ['sreenidhiglobalschool-logo.png', 'Sreenidhi Global School'],
+  ['srisairamhighschool-logo.png', 'Sri Sai Ram High School'],
+  ['tak-logo.png', 'TAK'],
+  ['trivana-logo.png', 'Trivana'],
+  ['vishnavi-logo.png', 'Vishnavi'],
+  ['visioneye-logo.png', 'Vision Eye'],
+  ['zitatech-logo.png', 'Zitatech'],
+];
+
 // The seven service pillars (same names and order as the agreement).
 export const services = [
-  { n: '01', title: 'Media Planning & Buying', short: 'Media', href: '/services/media-buying', tone: 't-lilac', icon: 'tv', img: '1461151304267-38535e780c79',
+  { n: '01', title: 'Media Planning & Buying', short: 'Media', href: '/services/media-buying', tone: 't-lilac', icon: 'tv', img: '/raiseup-images/Media Planning & Buying hero section.webp',
     text: 'Media strategy, channel planning and buying across digital and traditional media, with budgets paced and reported transparently.' },
-  { n: '02', title: 'Digital Marketing Services', short: 'Digital', href: '/services/digital-marketing', tone: 't-ink', icon: 'trend', img: '1611162617213-7d7a39e9b1d7',
-    text: 'SEO, content, paid search, paid social and social media, with analytics and conversion recommendations.' },
-  { n: '03', title: 'Business Strategy & Consulting', short: 'Strategy', href: '/services/business-strategy', tone: 't-splash', icon: 'clock', img: '1542626991-cbc4e32524cc',
+  { n: '02', title: 'Business Strategy & Consulting', short: 'Strategy', href: '/services/business-strategy', tone: 't-splash', icon: 'clock', img: '/raiseup-images/Business Strategy & Consulting home page (1).webp',
     text: 'Growth strategy, market research, go-to-market planning and operational improvement recommendations.' },
-  { n: '04', title: 'B2B Demand Generation', short: 'Demand', href: '/services/demand-generation', tone: 't-charlotte', icon: 'funnel', img: '1557200134-90327ee9fafa',
+  { n: '03', title: 'Digital Marketing Services', short: 'Digital', href: '/services/digital-marketing', tone: 't-ink', icon: 'trend', img: '/raiseup-images/Digital Marketing Services home page.webp',
+    text: 'SEO, content, paid search, paid social and social media, with analytics and conversion recommendations.' },
+  { n: '04', title: 'B2B Demand Generation', short: 'Demand', href: '/services/demand-generation', tone: 't-charlotte', icon: 'funnel', img: '/raiseup-images/B2B Demand Generation home page.webp',
     text: 'Target-account definition, multi-channel B2B campaigns, lead qualification and funnel reporting.' },
-  { n: '05', title: 'Brand Consulting', short: 'Brand', href: '/services/brand-consulting', tone: 't-pink', icon: 'star', img: '1586717791821-3f44a563fa4c',
+  { n: '05', title: 'Brand Consulting', short: 'Brand', href: '/services/brand-consulting', tone: 't-pink', icon: 'star', img: '/raiseup-images/Brand strategy consultation home page.webp',
     text: 'Positioning, messaging, identity and communication strategy, plus thought leadership and executive visibility.' },
-  { n: '06', title: 'Executive & Technology Recruitment', short: 'Talent', href: '/services/tech-talent-search', tone: 't-yellow', icon: 'person', img: '1555066931-4365d14bab8c',
+  { n: '06', title: 'Executive & Technology Recruitment', short: 'Talent', href: '/services/tech-talent-search', tone: 't-yellow', icon: 'person', img: '/raiseup-images/Executive & Technology Recruitment home page.webp',
     text: 'Executive search and senior technology recruitment in India, from talent mapping to joining follow-up.' },
-  { n: '07', title: 'India Market Entry & Business Support', short: 'India Operations', href: '/india-operations', tone: 't-red', icon: 'globe', img: '1566552881560-0be862a7c445',
+  { n: '07', title: 'India Market Entry & Business Support', short: 'India Operations', href: '/india-operations', tone: 't-red', icon: 'globe', img: '/raiseup-images/India Market Entry & Business Support.webp',
     text: 'Market-entry research, coordination of local advisers and vendors, and ongoing business support in India.' },
 ];
 
@@ -70,17 +113,6 @@ export const sectorImgs = {
   Manufacturing: '1586528116311-ad8dd3c8310d',
 };
 
-// Leadership (change plan, section 6). CONFIRM titles and focus areas before launch.
-export const leaders = [
-  { name: 'Shanthi', role: 'Founder & Managing Director', tone: 'lilac',
-    focus: 'Corporate leadership, business strategy, client relationships, partnerships and overall direction.' },
-  { name: 'Anil', role: 'Head – India Operations & Business Setup', tone: 'splash',
-    focus: 'Operations coordination, India setup support, vendor coordination and delivery execution.' },
-  { name: 'Suhasini', role: 'Director – HR & Talent Solutions', tone: 'pink',
-    focus: 'HR operations, payroll, recruitment coordination and employee lifecycle support.' },
-  { name: 'Amitabh', role: 'Head – Growth & Digital Solutions', tone: 'yellow',
-    focus: 'Digital marketing, growth initiatives, lead generation, media and business development.' },
-];
 
 export const faqs = [
   { q: 'What does Raiseup do?', a: 'Raiseup Digital Solutions is a Hyderabad-headquartered business services company. We support organisations across media planning and buying, digital marketing, business strategy, B2B demand generation, brand consulting, executive and technology recruitment, and India market entry and business support.' },
