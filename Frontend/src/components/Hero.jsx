@@ -22,7 +22,7 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-top">
           <div className="tags rv"><span>Media</span><span>Marketing</span><span>Strategy</span><span>Demand</span><span>Brand</span><span>Talent</span><span>India Operations</span></div>
-          <SplitText as="h1" spark text={company.tagline} />
+          <SplitText as="h1" spark text={"Your Strategic Business &\nOperations Partner in India"} />
           <p className="hero-sub rv rv-d2">Raiseup Digital Solutions supports organisations looking to strengthen their market presence, generate demand, access specialist talent and coordinate business activities in India. Our capabilities span media, digital marketing, business strategy, brand consulting, recruitment and operational support.</p>
           <div className="hero-cta rv rv-d3">
             <Link to="/contact" className="btn btn-dark">Discuss Your Requirements <BtnArrow /></Link>
