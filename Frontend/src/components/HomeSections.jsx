@@ -8,7 +8,7 @@ import { getService } from '../data/services.js';
 export function WhoWeAre() {
   return (
     <section className="wwa">
-      <div className="wrap wwa-grid">
+      <div className="wrap wwa-grid wwa-split">
         <div>
           <span className="eyebrow rv"><i></i>Who we are</span>
           <SplitText spark text="One integrated partner, headquartered in Hyderabad" className="wwa-h" />
@@ -16,14 +16,10 @@ export function WhoWeAre() {
           <p className="rv rv-d3">Depending on the assignment, work is delivered by Raiseup personnel and approved specialist associates or service providers, coordinated by one team and reported transparently.</p>
           <Link to="/about" className="btn btn-ghost rv rv-d4">About Raiseup <BtnArrow /></Link>
         </div>
-        <div className="facts rv rv-d2">
-          <dl>
-            <div><dt>Registered name</dt><dd>{company.legalName}</dd></div>
-            <div><dt>Headquarters</dt><dd>Hyderabad, Telangana, India</dd></div>
-            <div><dt>Capabilities</dt><dd>Seven service pillars, one partner</dd></div>
-            <div><dt>Delivery</dt><dd>Raiseup personnel and approved specialist associates</dd></div>
-          </dl>
-          <div className="motto-row">{company.motto.map((m) => <span key={m}>{m}</span>)}</div>
+        <div className="wwa-visual rv rv-d2">
+          <div className="layer b1"></div>
+          <div className="layer b2"></div>
+          <div className="wwa-frame zoom"><Photo id="/raiseup-images/about us page hero.webp" w={900} alt="Raiseup team working together" /></div>
         </div>
       </div>
     </section>
